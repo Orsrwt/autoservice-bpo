@@ -1,0 +1,511 @@
+{
+  "database": "SQLite",
+  "recorded_utc": "2026-12-14T07:09:42.247720+00:00",
+  "requests": [
+    {
+      "case": 0,
+      "actor": null,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "response": {
+        "token_type": "bearer",
+        "expires": "2026-12-14T15:09:04.841533+00:00"
+      }
+    },
+    {
+      "case": 0,
+      "actor": null,
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "response": {
+        "id": 2,
+        "login": "owner",
+        "role": "client"
+      }
+    },
+    {
+      "case": 0,
+      "actor": null,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "response": {
+        "token_type": "bearer",
+        "expires": "2026-12-14T15:09:06.374301+00:00"
+      }
+    },
+    {
+      "case": 0,
+      "actor": null,
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "response": {
+        "id": 3,
+        "login": "neighbor",
+        "role": "client"
+      }
+    },
+    {
+      "case": 0,
+      "actor": null,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "response": {
+        "token_type": "bearer",
+        "expires": "2026-12-14T15:09:07.836194+00:00"
+      }
+    },
+    {
+      "case": 0,
+      "actor": "chief",
+      "method": "POST",
+      "path": "/staff",
+      "status": 201,
+      "response": {
+        "id": 4,
+        "login": "mechanic_a",
+        "role": "mechanic"
+      }
+    },
+    {
+      "case": 0,
+      "actor": null,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "response": {
+        "token_type": "bearer",
+        "expires": "2026-12-14T15:09:09.289661+00:00"
+      }
+    },
+    {
+      "case": 0,
+      "actor": "chief",
+      "method": "POST",
+      "path": "/staff",
+      "status": 201,
+      "response": {
+        "id": 5,
+        "login": "mechanic_b",
+        "role": "mechanic"
+      }
+    },
+    {
+      "case": 0,
+      "actor": null,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "response": {
+        "token_type": "bearer",
+        "expires": "2026-12-14T15:09:10.775472+00:00"
+      }
+    },
+    {
+      "case": 0,
+      "actor": "owner",
+      "method": "POST",
+      "path": "/cars",
+      "status": 201,
+      "response": {
+        "id": 1,
+        "owner_id": 2,
+        "model": "Corolla",
+        "vin": "JTDBR32E720123456"
+      }
+    },
+    {
+      "case": 0,
+      "actor": "chief",
+      "method": "POST",
+      "path": "/services",
+      "status": 201,
+      "response": {
+        "id": 1,
+        "name": "Диагностика",
+        "price": 1500.4,
+        "active": true
+      }
+    },
+    {
+      "case": 1,
+      "actor": null,
+      "method": "GET",
+      "path": "/services",
+      "status": 200,
+      "response": [
+        {
+          "id": 1,
+          "name": "Диагностика",
+          "price": 1500.4,
+          "active": true
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "actor": null,
+      "method": "GET",
+      "path": "/me",
+      "status": 401,
+      "response": {
+        "detail": "Требуется вход"
+      }
+    },
+    {
+      "case": 2,
+      "actor": null,
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "role"
+            ],
+            "msg": "Extra inputs are not permitted",
+            "type": "extra_forbidden"
+          }
+        ]
+      }
+    },
+    {
+      "case": 2,
+      "actor": null,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 401,
+      "response": {
+        "detail": "Неверные учётные данные"
+      }
+    },
+    {
+      "case": 3,
+      "actor": "neighbor",
+      "method": "GET",
+      "path": "/cars/1",
+      "status": 404,
+      "response": {
+        "detail": "Запись не найдена"
+      }
+    },
+    {
+      "case": 4,
+      "actor": "owner",
+      "method": "POST",
+      "path": "/appointments",
+      "status": 422,
+      "response": {
+        "detail": "Выберите начало часа в ближайшие 90 дней с указанием часового пояса"
+      }
+    },
+    {
+      "case": 4,
+      "actor": "owner",
+      "method": "POST",
+      "path": "/appointments",
+      "status": 201,
+      "response": {
+        "id": 1,
+        "car_id": 1,
+        "service_id": 1,
+        "scheduled": "2026-12-15T07:00:00+00:00",
+        "quoted_price": 1500.4,
+        "status": "requested"
+      }
+    },
+    {
+      "case": 5,
+      "actor": "owner",
+      "method": "POST",
+      "path": "/appointments",
+      "status": 409,
+      "response": {
+        "detail": "Конфликт с существующими данными"
+      }
+    },
+    {
+      "case": 5,
+      "actor": "owner",
+      "method": "POST",
+      "path": "/appointments/1/cancel",
+      "status": 200,
+      "response": {
+        "id": 1,
+        "car_id": 1,
+        "service_id": 1,
+        "scheduled": "2026-12-15T07:00:00+00:00",
+        "quoted_price": 1500.4,
+        "status": "cancelled"
+      }
+    },
+    {
+      "case": 5,
+      "actor": "owner",
+      "method": "POST",
+      "path": "/appointments",
+      "status": 201,
+      "response": {
+        "id": 2,
+        "car_id": 1,
+        "service_id": 1,
+        "scheduled": "2026-12-15T07:00:00+00:00",
+        "quoted_price": 1500.4,
+        "status": "requested"
+      }
+    },
+    {
+      "case": 6,
+      "actor": "chief",
+      "method": "PUT",
+      "path": "/services/1",
+      "status": 200,
+      "response": {
+        "id": 1,
+        "name": "Diagnostics",
+        "price": 3000.0,
+        "active": true
+      }
+    },
+    {
+      "case": 6,
+      "actor": "chief",
+      "method": "GET",
+      "path": "/mechanics",
+      "status": 200,
+      "response": [
+        {
+          "id": 4,
+          "login": "mechanic_a"
+        },
+        {
+          "id": 5,
+          "login": "mechanic_b"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "actor": "chief",
+      "method": "POST",
+      "path": "/appointments/2/accept",
+      "status": 201,
+      "response": {
+        "id": 1,
+        "appointment_id": 2,
+        "mechanic_id": 4,
+        "status": "assigned",
+        "diagnosis": "",
+        "total": null
+      }
+    },
+    {
+      "case": 6,
+      "actor": "chief",
+      "method": "POST",
+      "path": "/appointments/2/accept",
+      "status": 409,
+      "response": {
+        "detail": "Операция доступна только в статусе requested"
+      }
+    },
+    {
+      "case": 6,
+      "actor": "owner",
+      "method": "GET",
+      "path": "/appointments/2",
+      "status": 200,
+      "response": {
+        "id": 2,
+        "car_id": 1,
+        "service_id": 1,
+        "scheduled": "2026-12-15T07:00:00+00:00",
+        "quoted_price": 1500.4,
+        "status": "accepted"
+      }
+    },
+    {
+      "case": 7,
+      "actor": "mechanic_b",
+      "method": "POST",
+      "path": "/orders/1/start",
+      "status": 404,
+      "response": {
+        "detail": "Запись не найдена"
+      }
+    },
+    {
+      "case": 7,
+      "actor": "mechanic_a",
+      "method": "GET",
+      "path": "/orders",
+      "status": 200,
+      "response": [
+        {
+          "id": 1,
+          "appointment_id": 2,
+          "mechanic_id": 4,
+          "status": "assigned",
+          "diagnosis": "",
+          "total": null
+        }
+      ]
+    },
+    {
+      "case": 8,
+      "actor": "mechanic_a",
+      "method": "POST",
+      "path": "/orders/1/start",
+      "status": 200,
+      "response": {
+        "id": 1,
+        "appointment_id": 2,
+        "mechanic_id": 4,
+        "status": "in_progress",
+        "diagnosis": "",
+        "total": null
+      }
+    },
+    {
+      "case": 8,
+      "actor": "mechanic_a",
+      "method": "POST",
+      "path": "/orders/1/finish",
+      "status": 409,
+      "response": {
+        "detail": "Сначала укажите результат диагностики"
+      }
+    },
+    {
+      "case": 9,
+      "actor": "mechanic_a",
+      "method": "PUT",
+      "path": "/orders/1/diagnosis",
+      "status": 200,
+      "response": {
+        "id": 1,
+        "appointment_id": 2,
+        "mechanic_id": 4,
+        "status": "in_progress",
+        "diagnosis": "Replace fasteners",
+        "total": null
+      }
+    },
+    {
+      "case": 9,
+      "actor": "mechanic_a",
+      "method": "POST",
+      "path": "/orders/1/parts",
+      "status": 201,
+      "response": {
+        "id": 1,
+        "order_id": 1,
+        "name": "Fastener",
+        "quantity": 2,
+        "unit_price": 104.95
+      }
+    },
+    {
+      "case": 9,
+      "actor": "mechanic_a",
+      "method": "POST",
+      "path": "/orders/1/finish",
+      "status": 200,
+      "response": {
+        "id": 1,
+        "appointment_id": 2,
+        "mechanic_id": 4,
+        "status": "completed",
+        "diagnosis": "Replace fasteners",
+        "total": 1710.3
+      }
+    },
+    {
+      "case": 9,
+      "actor": "owner",
+      "method": "GET",
+      "path": "/cars/1/history",
+      "status": 200,
+      "response": [
+        {
+          "id": 1,
+          "appointment_id": 2,
+          "mechanic_id": 4,
+          "status": "completed",
+          "diagnosis": "Replace fasteners",
+          "total": 1710.3
+        }
+      ]
+    },
+    {
+      "case": 10,
+      "actor": "mechanic_a",
+      "method": "DELETE",
+      "path": "/orders/1/parts/1",
+      "status": 409,
+      "response": {
+        "detail": "Операция доступна только в статусе in_progress"
+      }
+    },
+    {
+      "case": 10,
+      "actor": "owner",
+      "method": "GET",
+      "path": "/orders/1",
+      "status": 200,
+      "response": {
+        "id": 1,
+        "appointment_id": 2,
+        "mechanic_id": 4,
+        "status": "completed",
+        "diagnosis": "Replace fasteners",
+        "total": 1710.3
+      }
+    },
+    {
+      "case": 11,
+      "actor": "owner",
+      "method": "GET",
+      "path": "/reports/completed",
+      "status": 403,
+      "response": {
+        "detail": "Недостаточно прав"
+      }
+    },
+    {
+      "case": 11,
+      "actor": "chief",
+      "method": "GET",
+      "path": "/reports/completed",
+      "status": 200,
+      "response": {
+        "count": 1,
+        "total": 1710.3
+      }
+    },
+    {
+      "case": 12,
+      "actor": "owner",
+      "method": "POST",
+      "path": "/auth/logout",
+      "status": 204,
+      "response": null
+    },
+    {
+      "case": 12,
+      "actor": "owner",
+      "method": "GET",
+      "path": "/me",
+      "status": 401,
+      "response": {
+        "detail": "Требуется вход"
+      }
+    }
+  ]
+}

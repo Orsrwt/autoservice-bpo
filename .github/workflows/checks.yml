@@ -1,0 +1,25 @@
+name: API checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python manage.py check
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python -m unittest discover -v
+      - run: python verification/source_scan.py source-scan.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-scan
+          path: source-scan.json

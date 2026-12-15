@@ -1,0 +1,218 @@
+{
+  "scope": "garage/**/*.py and manage.py",
+  "engine": "Python ast; project-specific rules",
+  "files": 12,
+  "route_count": 30,
+  "expected_public_routes": 4,
+  "rules": [
+    "dynamic_or_unsafe_call",
+    "manual_sql_review",
+    "shell_enabled",
+    "route_missing_expected_guard"
+  ],
+  "findings": [],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "dependencies": []
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "dependencies": []
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "dependencies": [
+        "session"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/me",
+      "dependencies": [
+        "account"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/staff",
+      "dependencies": [
+        "admin"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/mechanics",
+      "dependencies": [
+        "admin"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/cars",
+      "dependencies": [
+        "client"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cars",
+      "dependencies": [
+        "account"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cars/{car_id}",
+      "dependencies": [
+        "account"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cars/{car_id}/history",
+      "dependencies": [
+        "account"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/services",
+      "dependencies": []
+    },
+    {
+      "method": "GET",
+      "path": "/services/{service_id}",
+      "dependencies": []
+    },
+    {
+      "method": "POST",
+      "path": "/services",
+      "dependencies": [
+        "admin"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/services/{service_id}",
+      "dependencies": [
+        "admin"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/services",
+      "dependencies": [
+        "admin"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/appointments",
+      "dependencies": [
+        "client"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/appointments",
+      "dependencies": [
+        "account"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/appointments/{booking_id}",
+      "dependencies": [
+        "account"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/appointments/{booking_id}/cancel",
+      "dependencies": [
+        "client"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/appointments/{booking_id}/accept",
+      "dependencies": [
+        "admin"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "dependencies": [
+        "account"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/orders/{order_id}",
+      "dependencies": [
+        "account"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/orders/{order_id}/start",
+      "dependencies": [
+        "mechanic"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/orders/{order_id}/diagnosis",
+      "dependencies": [
+        "mechanic"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/orders/{order_id}/parts",
+      "dependencies": [
+        "mechanic"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/orders/{order_id}/parts",
+      "dependencies": [
+        "account"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/orders/{order_id}/parts/{part_id}",
+      "dependencies": [
+        "mechanic"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/orders/{order_id}/finish",
+      "dependencies": [
+        "mechanic"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/reports/workload",
+      "dependencies": [
+        "admin"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/reports/completed",
+      "dependencies": [
+        "admin"
+      ]
+    }
+  ]
+}

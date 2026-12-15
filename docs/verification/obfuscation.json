@@ -1,0 +1,14 @@
+{
+  "garage/api.py": {
+    "functions_changed": 25,
+    "local_names_changed": 35,
+    "source_sha256": "dac6192fb3b782fd42202cd2f1c06f66e2870b57f47ba275b79b5190c0c6d605",
+    "release_sha256": "ac3fd52f9646000e229325ae1f2c2b56e195aafefd862ad113abbfdb0686f43e"
+  },
+  "garage/domain.py": {
+    "functions_changed": 2,
+    "local_names_changed": 3,
+    "source_sha256": "5386ed6adc827c43d71841712a15314e8f54ae6cbf3b0edbcbbe79f46395ecaf",
+    "release_sha256": "5f15d86eeb9ce89da029c0af54158f9c407a8fb051e64770d53e467038596e4f"
+  }
+}

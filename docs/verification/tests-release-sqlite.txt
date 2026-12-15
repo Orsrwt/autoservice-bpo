@@ -1,0 +1,16 @@
+test_authentication (tests.test_api.ApiScenario.test_authentication) ... ok
+test_private_response_cache (tests.test_api.ApiScenario.test_private_response_cache) ... ok
+test_repair_lifecycle (tests.test_api.ApiScenario.test_repair_lifecycle) ... ok
+test_booking_window (tests.test_domain.BusinessRules.test_booking_window) ... ok
+test_slot_precision (tests.test_domain.BusinessRules.test_slot_precision) ... ok
+test_total_with_parts (tests.test_domain.BusinessRules.test_total_with_parts) ... ok
+test_total_without_parts (tests.test_domain.BusinessRules.test_total_without_parts) ... ok
+test_calendar_limits_return_outside_booking_window (tests.test_review.ReviewRegressions.test_calendar_limits_return_outside_booking_window) ... ok
+test_foreign_keys_require_json_integers (tests.test_review.ReviewRegressions.test_foreign_keys_require_json_integers) ... ok
+test_quantity_requires_json_integer (tests.test_review.ReviewRegressions.test_quantity_requires_json_integer) ... ok
+test_unrecognized_role_has_empty_scope (tests.test_review.ReviewRegressions.test_unrecognized_role_has_empty_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 13.784s
+
+OK
