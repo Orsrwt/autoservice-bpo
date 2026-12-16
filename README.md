@@ -1,6 +1,6 @@
 # Автосервис
 
-[Исходный код и файлы проекта](https://github.com/Orsrwt/autoservice-bpo/tree/coursework-review) · [Pull request для взаимного ревью](https://github.com/Orsrwt/autoservice-bpo/pull/1)
+[Pull request для взаимного ревью](https://github.com/Orsrwt/autoservice-bpo/pull/1)
 
 [![API checks](https://github.com/Orsrwt/autoservice-bpo/actions/workflows/checks.yml/badge.svg)](https://github.com/Orsrwt/autoservice-bpo/actions/workflows/checks.yml)
 
@@ -10,12 +10,12 @@ Python 3.13 · FastAPI · Django ORM · PostgreSQL / SQLite · 30 операци
 
 ## Материалы
 
-- [Бизнес-логика и модель данных](https://github.com/Orsrwt/autoservice-bpo/blob/coursework-review/docs/design.md)
-- [Карта проверок и 12 тест-кейсов](https://github.com/Orsrwt/autoservice-bpo/blob/coursework-review/docs/manual-tests.md)
-- [Результаты ревью и исправления](https://github.com/Orsrwt/autoservice-bpo/blob/coursework-review/docs/stage-2.md)
-- [Аудит зависимостей](https://github.com/Orsrwt/autoservice-bpo/blob/coursework-review/docs/verification/audit.md)
-- [Порядок взаимного ревью](https://github.com/Orsrwt/autoservice-bpo/blob/coursework-review/docs/peer-review.md)
-- [Спецификация OpenAPI](https://github.com/Orsrwt/autoservice-bpo/blob/coursework-review/docs/openapi.json)
+- [Бизнес-логика и модель данных](docs/design.md)
+- [Карта проверок и 12 тест-кейсов](docs/manual-tests.md)
+- [Результаты ревью и исправления](docs/stage-2.md)
+- [Аудит зависимостей](docs/verification/audit.md)
+- [Порядок взаимного ревью](docs/peer-review.md)
+- [Спецификация OpenAPI](docs/openapi.json)
 
 Учебный REST API для курсовой по БПО. Клиент записывает автомобиль на обслуживание. Администратор назначает механика, а тот вносит результат диагностики и использованные детали. После завершения ремонта клиент видит итоговую стоимость в истории автомобиля.
 
@@ -61,7 +61,7 @@ $env:POSTGRES_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'П�
 
 Описание бизнес-логики и модели данных находится в `docs/design.md`. Карта и сценарии ручной проверки — в `docs/manual-tests.md`. Схема всех 30 операций доступна также по адресу `/openapi.json`.
 
-Результаты второго этапа, замечания к исходной версии и внесённые изменения собраны в [протоколе проверки](https://github.com/Orsrwt/autoservice-bpo/blob/coursework-review/docs/stage-2.md).
+Результаты второго этапа, замечания к исходной версии и внесённые изменения собраны в [протоколе проверки](docs/stage-2.md).
 
 ## Материалы проверки версии 0.3.0
 

@@ -1,0 +1,42 @@
+[
+  {
+    "check": "public catalog returns JSON",
+    "passed": true
+  },
+  {
+    "check": "catalog response prevents content sniffing",
+    "passed": true
+  },
+  {
+    "check": "anonymous profile requires bearer authentication",
+    "passed": true
+  },
+  {
+    "check": "token response excludes password and database digest",
+    "passed": true
+  },
+  {
+    "check": "token response disables storage",
+    "passed": true
+  },
+  {
+    "check": "profile exposes only intended fields",
+    "passed": true
+  },
+  {
+    "check": "profile disables storage",
+    "passed": true
+  },
+  {
+    "check": "profile sets referrer policy",
+    "passed": true
+  },
+  {
+    "check": "logout succeeds without a response body",
+    "passed": true
+  },
+  {
+    "check": "revoked session is rejected",
+    "passed": true
+  }
+]
