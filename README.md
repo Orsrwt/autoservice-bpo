@@ -1,5 +1,7 @@
 # Автосервис
 
+[Pull request для взаимного ревью](https://github.com/Orsrwt/autoservice-bpo/pull/1)
+
 [![API checks](https://github.com/Orsrwt/autoservice-bpo/actions/workflows/checks.yml/badge.svg)](https://github.com/Orsrwt/autoservice-bpo/actions/workflows/checks.yml)
 
 Курсовая работа по дисциплине «Безопасность программного обеспечения». Автор — Мальцев Ф. А., группа 722-1. Руководитель — Харченко С. С., канд. техн. наук, доцент.
